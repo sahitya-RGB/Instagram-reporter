@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instagram Utility</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 320px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #0095f6;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: #0095f6;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #007ad9;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Instagram Tool</h2>
+
+    <input type="text" id="instaId" placeholder="Enter username" />
+
+    <button id="btn" onclick="playSound()">
+      Submit
+    </button>
+
+    <audio id="sound">
+      <source src="sound.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    function playSound() {
+      const id = document.getElementById("instaId").value.trim();
+      if (!id) return;
+
+      const btn = document.getElementById("btn");
+      btn.disabled = true;
+
+      const sound = document.getElementById("sound");
+      sound.currentTime = 0;
+      sound.play();
+
+      sound.onended = () => {
+        btn.disabled = false;
+      };
+    }
+  </script>
+
+</body>
+</html>
